@@ -165,7 +165,7 @@ noscript p{color:var(--err);font-weight:700}
 const CFG={ENDPOINT:"https://script.google.com/macros/s/AKfycbyJP8Agdf7hIcDOI-pP_LslOhYTLp1vZ0JOkAV3dMTUKAlCP2oJhZrpIeKyvo5qSFkY/exec"};
 const sc=(k,l,lo,hi,mid,req,hint)=>({k,l,type:"scale",lo,hi,mid,req,hint});
 const F="Fléchage",I="Incitation (ex : bonification)";
-const CIB=[["produits","Produits (ex : légumes, fruits...)","Produits"],["circuits","Circuits de distribution (ex : circuit court...)","Circuits de distribution"],["labels","Labels (ex : bio, pêche responsable...)","Labels"]];
+const CIB=[["produits","Produits (ex : légumes, fruits...)","Produits"],["circuits","Circuits de distribution (ex : circuit court...)","Circuits de distribution"],["labels","Labels (ex : bio)","Labels"]];
 const xs=t=>{const m=t.match(/^(.*?)\s*\((ex\s?:[^)]*)\)\s*$/);return m?`<b class="o-t">${h(m[1])}</b><small class="o-x">${h(m[2])}</small>`:h(t)};
 const lv=(q,i)=>`<em class="lv" aria-hidden="true"><u style="left:${i/(q.opts.length-1)*(100-0)}%;transform:translateX(-${i/(q.opts.length-1)*100}%)"></u></em>`;
 const ftype=()=>A.fleche_type||[];
@@ -184,7 +184,7 @@ const S=[
  {k:"fichiers_analyse",l:"Éléments d’analyse de l’évaluation",hint:"Rapport, synthèse ou résultats déjà disponibles (PDF).",type:"file",show:()=>["Terminée","En cours (certains éléments sont déjà disponibles)"].includes(A.etat_eval)}]},
 {t:"L’aide",q:[
  {k:"montant",g:"Le montant",l:"Montant mensuel par adulte",hint:"En euros",type:"num",suf:"€",req:1},
- {k:"tranches",l:"Y'a-t-il des tranches d’âge ?",type:"radio",opts:["Oui","Non"]},
+ {k:"tranches",l:"Y a-t-il des tranches d’âge ?",type:"radio",opts:["Oui","Non"]},
  {k:"montant_determination",l:"Comment a été déterminé ce montant ?",hint:"Exemples : indexé sur une prestation existante, arbitrage budgétaire, PNNS…",type:"text",maxlen:300},
  {
   k: "variation",
@@ -204,7 +204,7 @@ const S=[
 ,
  {k:"plafond",l:"Montant du plafond",type:"num",suf:"€",show:()=>A.variation==="Cumulable avec plafond"},
  {k:"duree",g:"Durée et évolution",l:"Durée de détention de l’aide",type:"dur",req:1},
- {k:"evolution",l:"Évolution du montant de l’aide",type:"radio",desc:{"Progressive":"Le montant augmente entre le début et la fin de l’aide.","Dégressive":"Le montant diminue entre le début et la fin de l’aide."},opts:["Progressive","Dégressive","Fixe"]},
+ {k:"evolution",l:"Évolution du montant de l’aide",type:"radio",desc:{"Dégressive":"Le montant diminue entre le début et la fin de l’aide."},opts:["Progressive","Dégressive","Fixe"]},
  {k:"sort_restantes",l:"Qu'advient-il des sommes transférées mais non dépensées ?",type:"radio",opts:["Récupérées par la structure","Peuvent être dépensées dans un temps imparti, puis récupérées","Peuvent être dépensées jusqu’à épuisement"]},
  {k:"sort_delai",l:"Temps imparti",type:"dur",show:()=>A.sort_restantes==="Peuvent être dépensées dans un temps imparti, puis perdues"},
  {k:"participation",g:"Participation financière",l:"Les participants contribuent-ils financièrement ?",type:"radio",opts:["Oui","Non"]},
@@ -212,18 +212,18 @@ const S=[
 {t:"Le dispositif",q:[
  {k:"format",g:"L’outil et son public",l:"Format de l’outil",hint:"Plusieurs réponses possibles.",type:"check",req:1,opts:["Chèque papier","Application mobile","Carte","Remboursement post-achat","Autre"],other:1},
  {k:"eligibilite",l:"Éligibilité : qui peut en bénéficier ?",hint:"Plusieurs réponses possibles.",type:"check",req:1,ex:1,ax:{rev:1,lo:"Plus contraignant",hi:"Moins contraignant"},opts:["Population spécifique (ex : femmes enceintes)","Contrainte de ressources (ex : plafond du reste à vivre journalier)","Signaux de vulnérabilité (ex : connu d'un acteur médico-social ou associatif de proximité)","Inconditionnel"]},
- {k:"orientation",l:"Possibilité d’orientation",hint:"Plusieurs réponses possibles.",type:"check",ax:{rev:1,lo:"Plus contraignant",hi:"Moins contraignant"},desc:{"Orientation directe par une travailleuse sociale":"Ville, Département, établissement scolaire, etc."},opts:["Orientation par une commission dédiée","Orientation directe par une travailleuse sociale","Orientation par un acteur associatif de proximité","Sans orientation"]},
+ {k:"orientation",l:"Possibilité d’orientation",hint:"Plusieurs réponses possibles.",type:"check",ax:{rev:1,lo:"Plus contraignant",hi:"Moins contraignant"},opts:["Orientation par une commission dédiée","Orientation directe par une travailleuse sociale (Ville, Département, établissement scolaire, etc.)","Orientation par un acteur associatif de proximité","Sans orientation"]},
  {k:"fleche_alim",g:"Fléchage",l:"Les transferts monétaires sont-ils fléchés sur l’alimentation ?",type:"radio",req:1,opts:["Oui","Non"]},
  {k:"fleche_type",l:"Y a-t-il un fléchage ou une incitation supplémentaire ?",hint:"Plusieurs réponses possibles.",type:"check",req:1,opts:[F,I,"Non"],show:()=>A.fleche_alim==="Oui"},
  {k:"fleche_cibles",l:"Sur quoi porte le fléchage ou l’incitation ?",hint:()=>mixed()?"Plusieurs réponses possibles. Pour chaque choix, précisez s’il s’agit de fléchage ou d’incitation.":"Plusieurs réponses possibles.",type:"cibles",req:1,show:()=>A.fleche_alim==="Oui"&&ftype().some(x=>x!=="Non")},
  {...{k:"implication",l:"Implication des participants",type:"radio",req:1,ax:{lo:"Moins d’implication",hi:"Plus d’implication"},opts:["Information","Consultation","Concertation","Co-construction","Co-décision"]},g:"Implication des acteurs"},
  {k:"fournisseurs",l:"Implication des fournisseurs - points de vente",type:"radio",req:1,ax:{lo:"Moins d’implication",hi:"Plus d’implication"},opts:["Information","Consultation","Concertation","Co-construction","Co-décision"]}]},
 {t:"Objectifs et contraintes",q:[
- {k:"rank",g:"Objectifs",l:"Objectifs principaux, du plus prégnant au plus secondaire",hint:"Cliquez dans l’ordre : le premier objectif cliqué est classé 1er, le dernier 6e. Recliquez pour retirer un objectif.",type:"rank",req:1,
+ {k:"rank",g:"Objectifs",l:"Objectifs principaux, du plus important au plus secondaire",hint:"Cliquez dans l’ordre : le premier objectif cliqué est classé 1er, le dernier 6e. Recliquez pour retirer un objectif.",type:"rank",req:1,
   opts:[["acces","Accès : lutte contre les inégalités alimentaires"],["prod","Production : transition agroécologique du secteur agricole"],["dist","Distribution : promotion de circuits de distribution durables (direct producteur, circuit court...)"],["sante","Santé : alignement avec le Plan National Nutrition Santé (PNNS)"],["conso","Consommation : transition alimentaire, évolution des habitudes"],["bienetre","Mieux-être : pouvoir d’agir et autonomisation des personnes"]]},
  {k:"annexes",g:"Activités annexes",l:"Le projet comprend-il des activités annexes au transfert monétaire ?",type:"radio",req:1,opts:["Oui","Non"]},
  {k:"annexes_liste",l:"Lesquelles ?",hint:"Plusieurs réponses possibles.",type:"check",show:()=>A.annexes==="Oui",other:1,opts:["Ateliers cuisine","Repas partagé","Actions de sensibilisation santé","Temps de consultation ou de réflexion sur l’aide","Autre"]},
- {k:"indicateurs",g:"Évaluation",l:"Indicateurs mesurés",hint:"Dépliez chaque indicateur pour découvrir des exemples de questions auxquelles il répond, puis cochez ceux que vous mesurez. Plusieurs réponses possibles.",type:"ref",req:1,other:1,
+ {k:"indicateurs",g:"Évaluation",l:"Indicateurs mesurés",hint:"Dépliez chaque indicateur pour découvrir la ou les questions principales auxquelles il répond, puis cochez ceux que votre outil mesure. Plusieurs réponses possibles.",type:"ref",req:1,other:1,
   items:[
    {t:"Insuffisance alimentaire",qs:["Au cours des 4 dernières semaines, vous êtes-vous retrouvé(e) sans nourriture à la maison, faute de moyens ?","Au cours des 4 dernières semaines, vous ou un adulte du foyer avez-vous mangé moins que ce que vous auriez dû ?","Au cours des 4 dernières semaines, êtes-vous resté(e) une journée ou une nuit entière sans manger ?"]},
    {t:"Diversité alimentaire des ménages",qs:["Au cours des dernières 24 heures, quels groupes d’aliments les membres du foyer ont-ils consommés ? (liste FAO des 12 groupes)","Au cours des dernières 24 heures, combien de groupes d’aliments différents le foyer a-t-il consommés ?"]},
@@ -234,7 +234,7 @@ const S=[
   ]},
  {k:"moment_questionnaires",l:"À quel moment faites-vous passer des questionnaires ou entretiens ?",hint:"Plusieurs réponses possibles.",type:"check",req:1,opts:["Avant le début","Au début","Pendant","À la fin","Après la fin"]},
  {k:"fichiers_questionnaires",l:"Questionnaires ou guides d’entretien vierges",hint:"Déposez les documents utilisés (PDF).",type:"file"},
- {k:"conf",g:"Contraintes éventuelles",l:"Comment le projet a-t-il fait face aux contraintes suivantes ?",hint:"Facultatif. 1 = contrainte difficilement gérée, 5 = contrainte facilement gérée.",type:"grid",
+ {k:"conf",g:"Contraintes de l’action publique",l:"Comment le projet a-t-il fait face aux contraintes liées à l'action publique ?",hint:"Facultatif. 1 = contrainte facilement gérée, 5 = contrainte difficilement gérée.",type:"grid",
   rows:[["faisabilite","Faisabilité technique"],["cout","Coût financier et administratif"],["legalite","Légalité"],["acces_egal","Accès égal sur le territoire"],["proportionnalite","Proportionnalité"],["non_recours","Limitation du non-recours"],["dignite","Respect de la dignité"],["economie","Soutien à l’économie"]].map(r=>({k:"conf_"+r[0],l:r[1]}))}]}
 ];
 let A={},step=0,showErr=false,sent=null,trOn=false;const FILES={},REFOPEN={};
@@ -295,8 +295,8 @@ function flat(){
   else if(q.type=="grid")q.rows.forEach(r=>o[r.k]=A[r.k]??"");
   else if(q.type=="cibles"){const c=A[q.k]||[];o[q.k]=CIB.filter(x=>c.includes(x[0])).map(x=>x[2]).join(" | ");CIB.forEach(x=>o["fleche_prec_"+x[0]]=c.includes(x[0])?(mixed()?(A["fleche_prec_"+x[0]]||""):(ftype().includes(F)?"Fléchage":"Incitation")):"")}
   else{const v=A[q.k];o[q.k]=Array.isArray(v)?v.join(" | "):(v??"");if(q.other)o[q.k+"_autre"]=A[q.k+"_autre"]||""}
+ if(q.k=="tranches")[1,2].forEach(i=>["de","a","mt"].forEach(f=>{const k="tr"+i+"_"+f;o[k]=A.tranches==="Oui"?(A[k]??""):""}));
  }));
- [1,2].forEach(i=>["de","a","mt"].forEach(f=>{const k="tr"+i+"_"+f;o[k]=A.tranches==="Oui"?(A[k]??""):""}));
  return o}
 function csv(){const o=flat(),e=v=>'"'+String(v).replace(/"/g,'""')+'"';return"\ufeff"+Object.keys(o).map(e).join(",")+"\n"+Object.values(o).map(e).join(",")}
 async function send(){
