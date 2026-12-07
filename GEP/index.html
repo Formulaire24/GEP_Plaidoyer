@@ -42,7 +42,7 @@ h2{font-size:1.9rem;margin-bottom:4px}
 .q{padding:20px 0;border-top:1px solid var(--line)}
 .q>label,.q>.t{display:block;font-weight:700;margin-bottom:4px}
 .req{color:var(--err)}
-.hint{color:var(--mute);font-size:.92rem;margin:0 0 10px}
+.hint{color:var(--mute);font-size:.92rem;margin:0 0 10px;white-space: pre-line;}
 .in{width:100%;max-width:480px;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
 .in.n{max-width:180px}.suf{margin-left:8px;color:var(--mute);font-weight:700}
 .in:focus,.in:hover{border-color:var(--acc)}
@@ -103,7 +103,47 @@ noscript p{color:var(--err);font-weight:700}
 .logo img{display:block;width:130px;margin:0 auto;filter:invert(1)}
 .logo p{margin:0 0 8px;font-size:.9rem;color:#7fa394}
 @media(max-width:900px){.app{display:block}.side{position:static;height:auto;padding:22px 20px}.steps{flex-direction:row;gap:14px}.steps button span{display:none}.steps .on button span{display:inline}.main{padding:16px 10px}.card{padding:20px}}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
+@media(max-width:560px){.row{grid-template-columns:1fr}.trs{grid-template-columns:1fr}}
+.trs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:660px}
+.tr-card{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px}
+.tr-card>b{display:block;font-family:"Bricolage Grotesque",Georgia,serif;color:var(--acc);margin-bottom:6px}
+.tr-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tr-row .in{width:58px;max-width:58px;min-width:0;padding:8px;text-align:right}
+.tr-row .in.amt{width:84px;max-width:84px}
+.tr-btn{flex:none}
+:root{--lt:color-mix(in srgb,var(--acc) 45%,var(--card))}
+.lv{display:inline-block;position:relative;width:34px;height:8px;margin-right:10px;vertical-align:middle}
+.lv::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:currentColor;opacity:.22}
+.lv u{position:absolute;top:0;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.7}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.trio .col{display:grid;gap:8px}
+.trio .col>.ch span{display:block;width:100%;text-align:center;border-radius:12px;padding:12px 14px}
+.trio .sub-opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.trio .sub-opts .ch span{padding:6px 14px;font-size:.92rem}
+@media(max-width:700px){.trio{grid-template-columns:1fr}}
+.ch span.fx{display:inline-flex;align-items:center;text-align:left;border-radius:16px}
+.o-t{display:block;font-weight:inherit}
+.o-x{display:block;font-size:.82rem;font-weight:400;opacity:.7;margin-top:1px;line-height:1.3}
+.tx{font-style:normal}
+.refo{flex:1;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.refo i{font-style:normal;visibility:hidden}
+.refs{display:grid;gap:8px;margin-top:8px;max-width:660px}
+.refi{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding-right:14px}
+.refi>details{flex:1;min-width:0}
+.refi details[open] summary::before{transform:rotate(90deg)}
+.refi:has(details[open]){border-color:var(--acc)}
+.refi summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+.refi summary::-webkit-details-marker{display:none}
+.refi summary::before{content:"▸";flex:none;color:var(--acc);transition:transform .15s}
+.refi summary:hover{color:var(--acc)}
+.refi summary:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;border-radius:10px}
+.refi ul{margin:0;padding:2px 18px 12px 36px}
+.refi li{margin:4px 0}
+.ind-chk{position:relative;flex:none;margin:0}
+.ind-chk span{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:6px}
+.ind-chk input:checked+span::after{content:"✓";font-weight:700;font-size:.9rem;color:var(--onacc)}
+.ref-other{margin-top:10px;display:grid;gap:8px;max-width:660px}
+.ref-ohead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
 </style>
 </head>
 <body>
@@ -124,6 +164,12 @@ noscript p{color:var(--err);font-weight:700}
 <script>
 const CFG={ENDPOINT:"https://script.google.com/macros/s/AKfycbyJP8Agdf7hIcDOI-pP_LslOhYTLp1vZ0JOkAV3dMTUKAlCP2oJhZrpIeKyvo5qSFkY/exec"};
 const sc=(k,l,lo,hi,mid,req,hint)=>({k,l,type:"scale",lo,hi,mid,req,hint});
+const F="Fléchage",I="Incitation (ex : bonification)";
+const CIB=[["produits","Produits (ex : légumes, fruits...)","Produits"],["circuits","Circuits de distribution (ex : circuit court...)","Circuits de distribution"],["labels","Labels (ex : bio, pêche responsable...)","Labels"]];
+const xs=t=>{const m=t.match(/^(.*?)\s*\((ex\s?:[^)]*)\)\s*$/);return m?`<b class="o-t">${h(m[1])}</b><small class="o-x">${h(m[2])}</small>`:h(t)};
+const lv=(q,i)=>`<em class="lv" aria-hidden="true"><u style="left:${i/(q.opts.length-1)*(100-0)}%;transform:translateX(-${i/(q.opts.length-1)*100}%)"></u></em>`;
+const ftype=()=>A.fleche_type||[];
+const mixed=()=>ftype().includes(F)&&ftype().includes(I);
 const S=[
 {t:"Introduction",intro:1,q:[]},
 {t:"Le projet",q:[
@@ -138,61 +184,97 @@ const S=[
  {k:"fichiers_analyse",l:"Éléments d’analyse de l’évaluation",hint:"Rapport, synthèse ou résultats déjà disponibles (PDF).",type:"file",show:()=>["Terminée","En cours (certains éléments sont déjà disponibles)"].includes(A.etat_eval)}]},
 {t:"L’aide",q:[
  {k:"montant",g:"Le montant",l:"Montant mensuel par adulte",hint:"En euros",type:"num",suf:"€",req:1},
- {k:"variation",l:"Le montant varie-t-il selon la composition familiale ?",hint:"Choisissez cumulable si un couple touche deux fois le montant renseigné ci-dessus.",type:"radio",opts:["Cumulable sans plafond","Cumulable avec plafond","Montant unique, identique pour tous"]},
+ {k:"tranches",l:"Y'a-t-il des tranches d’âge ?",type:"radio",opts:["Oui","Non"]},
+ {k:"montant_determination",l:"Comment a été déterminé ce montant ?",hint:"Exemples : indexé sur une prestation existante, arbitrage budgétaire, PNNS…",type:"text",maxlen:300},
+ {
+  k: "variation",
+  l: "Le montant varie-t-il selon la composition familiale ?",
+  desc: {
+   "Cumulable avec plafond": "À mesure que le nombre de personnes dans le foyer s’élève, l’enveloppe augmente jusqu’à un certain montant maximum.",
+   "Cumulable et dégressif (diminue dès le second adulte)": "À mesure que le nombre de personnes dans le foyer s’élève, l’enveloppe augmente mais le montant par personne diminue (dès le second adulte)."
+ },
+  type: "radio",
+  opts: [
+    "Cumulable sans plafond",
+    "Cumulable avec plafond",
+    "Cumulable et dégressif (diminue dès le second adulte)",
+    "Montant unique, identique pour tous"
+  ]
+}
+,
  {k:"plafond",l:"Montant du plafond",type:"num",suf:"€",show:()=>A.variation==="Cumulable avec plafond"},
  {k:"duree",g:"Durée et évolution",l:"Durée de détention de l’aide",type:"dur",req:1},
- {k:"evolution",l:"Évolution du montant de l’aide",hint:"Si le montant diminue entre le début et la fin de l'aide, choisissez dégressive.",type:"radio",opts:["Progressive","Dégressive","Fixe"]},
+ {k:"evolution",l:"Évolution du montant de l’aide",type:"radio",desc:{"Progressive":"Le montant augmente entre le début et la fin de l’aide.","Dégressive":"Le montant diminue entre le début et la fin de l’aide."},opts:["Progressive","Dégressive","Fixe"]},
  {k:"sort_restantes",l:"Qu'advient-il des sommes transférées mais non dépensées ?",type:"radio",opts:["Récupérées par la structure","Peuvent être dépensées dans un temps imparti, puis récupérées","Peuvent être dépensées jusqu’à épuisement"]},
  {k:"sort_delai",l:"Temps imparti",type:"dur",show:()=>A.sort_restantes==="Peuvent être dépensées dans un temps imparti, puis perdues"},
  {k:"participation",g:"Participation financière",l:"Les participants contribuent-ils financièrement ?",type:"radio",opts:["Oui","Non"]},
  {k:"participation_pct",l:"À quelle hauteur ?",hint:"Part payée par le participant, en pourcentage.",type:"num",suf:"%",max:100,show:()=>A.participation==="Oui"}]},
 {t:"Le dispositif",q:[
  {k:"format",g:"L’outil et son public",l:"Format de l’outil",hint:"Plusieurs réponses possibles.",type:"check",req:1,opts:["Chèque papier","Application mobile","Carte","Remboursement post-achat","Autre"],other:1},
- sc("eligibilite","Éligibilité : qui peut en bénéficier ?","Ciblé sur une population spécifique (ex : femmes enceintes, étudiants…)","Universel","Sous contrainte de ressources (ex : reste à vivre journalier plafonné)",1),
- {...sc("fleche_produits","Fléchage des produits","Fléché sur certains produits","Non fléché","Incitation sur certains produits (ex : bonification)",1,"Exemples : fruits, légumes, légumineuses..."),g:"Fléchage"},
- sc("fleche_distribution","Fléchage des circuits de distribution","Fléché sur certains circuits","Non fléché","Incitation sur certains circuits (ex : bonification)",1,"Exemples : produits bio, circuit court…"),
- {...sc("implication","Implication des participants","Simples bénéficiaires","Participants impliqués dans l’élaboration du projet","Participants consultés",1),g:"Implication des acteurs"},
- sc("fournisseurs","Information des fournisseurs - points de vente","Fournisseurs peu informés","Fournisseurs associés au projet","Fournisseurs consultés",1)]},
+ {k:"eligibilite",l:"Éligibilité : qui peut en bénéficier ?",hint:"Plusieurs réponses possibles.",type:"check",req:1,ex:1,ax:{rev:1,lo:"Plus contraignant",hi:"Moins contraignant"},opts:["Population spécifique (ex : femmes enceintes)","Contrainte de ressources (ex : plafond du reste à vivre journalier)","Signaux de vulnérabilité (ex : connu d'un acteur médico-social ou associatif de proximité)","Inconditionnel"]},
+ {k:"orientation",l:"Possibilité d’orientation",hint:"Plusieurs réponses possibles.",type:"check",ax:{rev:1,lo:"Plus contraignant",hi:"Moins contraignant"},desc:{"Orientation directe par une travailleuse sociale":"Ville, Département, établissement scolaire, etc."},opts:["Orientation par une commission dédiée","Orientation directe par une travailleuse sociale","Orientation par un acteur associatif de proximité","Sans orientation"]},
+ {k:"fleche_alim",g:"Fléchage",l:"Les transferts monétaires sont-ils fléchés sur l’alimentation ?",type:"radio",req:1,opts:["Oui","Non"]},
+ {k:"fleche_type",l:"Y a-t-il un fléchage ou une incitation supplémentaire ?",hint:"Plusieurs réponses possibles.",type:"check",req:1,opts:[F,I,"Non"],show:()=>A.fleche_alim==="Oui"},
+ {k:"fleche_cibles",l:"Sur quoi porte le fléchage ou l’incitation ?",hint:()=>mixed()?"Plusieurs réponses possibles. Pour chaque choix, précisez s’il s’agit de fléchage ou d’incitation.":"Plusieurs réponses possibles.",type:"cibles",req:1,show:()=>A.fleche_alim==="Oui"&&ftype().some(x=>x!=="Non")},
+ {...{k:"implication",l:"Implication des participants",type:"radio",req:1,ax:{lo:"Moins d’implication",hi:"Plus d’implication"},opts:["Information","Consultation","Concertation","Co-construction","Co-décision"]},g:"Implication des acteurs"},
+ {k:"fournisseurs",l:"Implication des fournisseurs - points de vente",type:"radio",req:1,ax:{lo:"Moins d’implication",hi:"Plus d’implication"},opts:["Information","Consultation","Concertation","Co-construction","Co-décision"]}]},
 {t:"Objectifs et contraintes",q:[
- {k:"rank",g:"Objectifs",l:"Objectifs principaux, du plus important au plus secondaire",hint:"Cliquez dans l’ordre : le premier objectif cliqué est classé 1er, le dernier 5e. Recliquez pour retirer un objectif.",type:"rank",req:1,
-  opts:[["acces","Accès : lutte contre les inégalités alimentaires"],["prod","Production : transition agroécologique du secteur agricole"],["dist","Distribution : promotion de circuits de distribution durables (direct producteur, circuit court...)"],["sante","Santé : alignement avec le Plan National Nutrition Santé (PNNS)"],["conso","Consommation : transition alimentaire, évolution des habitudes"]]},
+ {k:"rank",g:"Objectifs",l:"Objectifs principaux, du plus prégnant au plus secondaire",hint:"Cliquez dans l’ordre : le premier objectif cliqué est classé 1er, le dernier 6e. Recliquez pour retirer un objectif.",type:"rank",req:1,
+  opts:[["acces","Accès : lutte contre les inégalités alimentaires"],["prod","Production : transition agroécologique du secteur agricole"],["dist","Distribution : promotion de circuits de distribution durables (direct producteur, circuit court...)"],["sante","Santé : alignement avec le Plan National Nutrition Santé (PNNS)"],["conso","Consommation : transition alimentaire, évolution des habitudes"],["bienetre","Mieux-être : pouvoir d’agir et autonomisation des personnes"]]},
  {k:"annexes",g:"Activités annexes",l:"Le projet comprend-il des activités annexes au transfert monétaire ?",type:"radio",req:1,opts:["Oui","Non"]},
  {k:"annexes_liste",l:"Lesquelles ?",hint:"Plusieurs réponses possibles.",type:"check",show:()=>A.annexes==="Oui",other:1,opts:["Ateliers cuisine","Repas partagé","Actions de sensibilisation santé","Temps de consultation ou de réflexion sur l’aide","Autre"]},
- {k:"indicateurs",g:"Évaluation",l:"Indicateurs mesurés",hint:"Plusieurs réponses possibles.",type:"check",other:1,opts:["Insuffisance alimentaire","Diversité alimentaire des ménages","Indice de stratégies d’adaptation alimentaire des ménages","Indice de disponibilité en fruits et légumes","Échelle de bien-être (OMS)","Échelle de perception du soutien social (ACF)","Autre"]},
+ {k:"indicateurs",g:"Évaluation",l:"Indicateurs mesurés",hint:"Dépliez chaque indicateur pour découvrir des exemples de questions auxquelles il répond, puis cochez ceux que vous mesurez. Plusieurs réponses possibles.",type:"ref",req:1,other:1,
+  items:[
+   {t:"Insuffisance alimentaire",qs:["Au cours des 4 dernières semaines, vous êtes-vous retrouvé(e) sans nourriture à la maison, faute de moyens ?","Au cours des 4 dernières semaines, vous ou un adulte du foyer avez-vous mangé moins que ce que vous auriez dû ?","Au cours des 4 dernières semaines, êtes-vous resté(e) une journée ou une nuit entière sans manger ?"]},
+   {t:"Diversité alimentaire des ménages",qs:["Au cours des dernières 24 heures, quels groupes d’aliments les membres du foyer ont-ils consommés ? (liste FAO des 12 groupes)","Au cours des dernières 24 heures, combien de groupes d’aliments différents le foyer a-t-il consommés ?"]},
+   {t:"Indice de stratégies d’adaptation alimentaire des ménages",qs:["Au cours des 7 derniers jours, combien de jours le foyer a-t-il eu recours à des stratégies d’adaptation (manger moins, restreindre la variété, emprunter de la nourriture, sauter un repas…) ?"]},
+   {t:"Indice de disponibilité en fruits et légumes",qs:["Au cours des 7 derniers jours, combien de jours des fruits et légumes ont-ils été disponibles à domicile ?","Au cours des 7 derniers jours, combien de portions de fruits et légumes le foyer a-t-il pu se procurer ?"]},
+   {t:"Échelle de bien-être (OMS)",qs:["Au cours des 2 dernières semaines, à quelle fréquence vous êtes-vous senti(e) bien et de bonne humeur ? (5 items OMS-5)","Au cours des 2 dernières semaines, à quelle fréquence vous êtes-vous senti(e) calme et serein(ve) ?","Au cours des 2 dernières semaines, à quelle fréquence vous êtes-vous senti(e) plein(e) d’énergie et vigoureux(se) ?"]},
+   {t:"Échelle de perception du soutien social (ACF)",qs:["Dans quelle mesure êtes-vous d’accord avec des affirmations telles que « Je peux compter sur des personnes en cas de besoin » (famille, amis, proches) ?","Combien de personnes autour de vous pourraient vous apporter un soutien concret, émotionnel ou matériel en cas de difficulté ?"]}
+  ]},
  {k:"moment_questionnaires",l:"À quel moment faites-vous passer des questionnaires ou entretiens ?",hint:"Plusieurs réponses possibles.",type:"check",req:1,opts:["Avant le début","Au début","Pendant","À la fin","Après la fin"]},
  {k:"fichiers_questionnaires",l:"Questionnaires ou guides d’entretien vierges",hint:"Déposez les documents utilisés (PDF).",type:"file"},
- {k:"conf",g:"Contraintes de l’action publique",l:"Comment le projet a-t-il fait face aux contraintes liées à l'action publique ?",hint:"Facultatif. 1 = contrainte facilement gérée, 5 = contrainte difficilement gérée.",type:"grid",
+ {k:"conf",g:"Contraintes éventuelles",l:"Comment le projet a-t-il fait face aux contraintes suivantes ?",hint:"Facultatif. 1 = contrainte difficilement gérée, 5 = contrainte facilement gérée.",type:"grid",
   rows:[["faisabilite","Faisabilité technique"],["cout","Coût financier et administratif"],["legalite","Légalité"],["acces_egal","Accès égal sur le territoire"],["proportionnalite","Proportionnalité"],["non_recours","Limitation du non-recours"],["dignite","Respect de la dignité"],["economie","Soutien à l’économie"]].map(r=>({k:"conf_"+r[0],l:r[1]}))}]}
 ];
-let A={},step=0,showErr=false,sent=null;const FILES={};
-try{const s=JSON.parse(localStorage.getItem("gep")||"{}");A=s.A||{};step=Math.min(s.step||0,S.length-1)}catch(e){}
+let A={},step=0,showErr=false,sent=null,trOn=false;const FILES={},REFOPEN={};
+try{const s=JSON.parse(localStorage.getItem("gep")||"{}");A=s.A||{};step=Math.min(s.step||0,S.length-1);trOn=localStorage.getItem("gep_tr")==="1"}catch(e){}
 const $=id=>document.getElementById(id);
 const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const save=()=>{try{localStorage.setItem("gep",JSON.stringify({A,step}))}catch(e){}
  const el=$("saved");if(el){el.classList.add("on");clearTimeout(save._t);save._t=setTimeout(()=>el.classList.remove("on"),1500)}};
 const scale=(k,o,labelledby)=>`<div class="sc" role="radiogroup" ${labelledby?`aria-labelledby="${labelledby}"`:`aria-label="${o}"`}>${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${k}" data-k="${k}" data-n="${n}" ${A[k]===n?"checked":""}><span>${n}</span></label>`).join("")}</div>`;
 const bigscale=q=>{const v=A[q.k];return`<div class="s5" role="radiogroup" aria-labelledby="lab-${q.k}">${[1,2,3,4,5].map(n=>`<div class="c"><label><input type="radio" name="${q.k}" data-k="${q.k}" data-n="${n}" ${v===n?"checked":""}><span>${n}</span></label><small>${h((n==1?q.lo:n==5?q.hi:n==3?q.mid:"")||"")}</small></div>`).join("")}</div>`};
+const trsHTML=()=>`<div class="trs">${[1,2].map(i=>`<div class="tr-card"><b>Tranche d’âge ${i}</b><div class="tr-row">Entre <input class="in n" type="number" min="0" inputmode="numeric" data-k="tr${i}_de" aria-label="Âge minimum" value="${h(A["tr"+i+"_de"]??"")}"> ans et <input class="in n" type="number" min="0" inputmode="numeric" data-k="tr${i}_a" aria-label="Âge maximum" value="${h(A["tr"+i+"_a"]??"")}"> ans</div><div class="tr-row">Montant associé : <input class="in n amt" type="number" min="0" inputmode="decimal" data-k="tr${i}_mt" aria-label="Montant associé" value="${h(A["tr"+i+"_mt"]??"")}"><span class="suf">€</span></div></div>`).join("")}</div>`;
 function prog(){let t=0,o=0;S.forEach(s=>s.q.forEach(q=>{if(q.req&&!(q.show&&!q.show())){t++;if(!bad(q))o++}}));$("bar").style.width=(t?o/t*100:0)+"%";$("pt").textContent=o+" sur "+t+" réponses obligatoires"}
-function bad(q){if(!q.req)return false;if(q.type=="dur")return!A[q.k+"_nb"]||!A[q.k+"_unite"];if(q.type=="rank")return(A.rank||[]).length<5;if(q.type=="grid")return q.rows.some(r=>!A[r.k]);const v=A[q.k];return v===undefined||String(v).trim()===""}
+function bad(q){if(!q.req)return false;if(q.type=="dur")return!A[q.k+"_nb"]||!A[q.k+"_unite"];if(q.type=="rank")return(A.rank||[]).length<6;if(q.type=="ref")return!(A[q.k]||[]).length;if(q.type=="grid")return q.rows.some(r=>!A[r.k]);if(q.type=="cibles"){const c=A[q.k]||[];return!c.length||(mixed()&&c.some(x=>!A["fleche_prec_"+x]))}const v=A[q.k];return v===undefined||String(v).trim()===""}
 function Q(q){
  if(q.show&&!q.show())return"";
+ const hint=typeof q.hint=="function"?q.hint():q.hint;
+ if(q.type=="ref"){const v=A[q.k]||[];
+  return(q.g?`<h3 class="g">${h(q.g)}</h3>`:"")+`<div class="q ${showErr&&bad(q)?"err":""}" id="q-${q.k}"><div class="t" id="lab-${q.k}">${h(q.l)}${q.req?' <span class="req" aria-hidden="true">*</span>':""}</div>${q.hint?`<p class="hint">${h(q.hint)}</p>`:""}<div class="refs">${q.items.map(it=>`<div class="refi"><details data-ref="${h(it.t)}" ${REFOPEN[it.t]?"open":""}><summary><span>${h(it.t)}</span></summary><ul>${it.qs.map(x=>`<li>${h(x)}</li>`).join("")}</ul></details><label class="ch ind-chk"><input type="checkbox" data-k="${q.k}" value="${h(it.t)}" ${v.includes(it.t)?"checked":""} aria-label="Indicateur mesuré : ${h(it.t)}"><span aria-hidden="true"></span></label></div>`).join("")}<div class="refi"><div class="refo"><i aria-hidden="true">▸</i><span>Autre</span></div><label class="ch ind-chk"><input type="checkbox" id="ind-autre" data-k="${q.k}" value="Autre" ${v.includes("Autre")?"checked":""} aria-label="Autre indicateur"><span aria-hidden="true"></span></label></div>${v.includes("Autre")?`<input class="in" data-k="${q.k}_autre" placeholder="Précisez" aria-label="Précisez" value="${h(A[q.k+"_autre"]||"")}">`:""}</div><div class="msg" role="alert">Cochez au moins un indicateur.</div></div>`}
  let b="";
  const v=A[q.k];
- if(q.type=="text")b=`<input class="in" id="${q.k}" data-k="${q.k}" value="${h(v||"")}">`;
+ if(q.type=="text")b=`<input class="in" id="${q.k}" data-k="${q.k}" ${q.maxlen?`maxlength="${q.maxlen}"`:""} value="${h(v||"")}">`;
  if(q.type=="num")b=`<input class="in n" id="${q.k}" type="number" min="0" ${q.max?`max="${q.max}"`:""} inputmode="decimal" data-k="${q.k}" value="${h(v??"")}">${q.suf?`<span class="suf">${q.suf}</span>`:""}`;
  if(q.type=="dur")b=`<div class="opts"><input class="in n" type="number" min="1" inputmode="numeric" data-k="${q.k}_nb" aria-label="Nombre" placeholder="Nombre" value="${h(A[q.k+"_nb"]??"")}"><select class="in n" data-k="${q.k}_unite" aria-label="Unité"><option value="">Choisir</option>${["semaines","mois"].map(u=>`<option ${A[q.k+"_unite"]===u?"selected":""}>${u}</option>`).join("")}</select></div>`;
  if(q.type=="radio"||q.type=="check"){
   const ty=q.type=="radio"?"radio":"checkbox";
-  b=`<div class="opts" role="group" aria-labelledby="lab-${q.k}">${q.opts.map(o=>`<label class="ch"><input type="${ty}" name="${q.k}" data-k="${q.k}" value="${h(o)}" ${(ty=="radio"?v===o:(v||[]).includes(o))?"checked":""}><span>${h(o)}</span></label>`).join("")}</div>`;
-  const oth=ty=="radio"?v==="Autre":(v||[]).includes("Autre");
+  const vv=ty=="radio"?v:(Array.isArray(v)?v:[]);
+  b=`<div class="opts" role="group" aria-labelledby="lab-${q.k}">${q.opts.map((o,i)=>`<label class="ch"><input type="${ty}" name="${q.k}" data-k="${q.k}" value="${h(o)}" ${(ty=="radio"?v===o:vv.includes(o))?"checked":""}>${q.ax||q.desc?`<span class="fx">${q.ax?lv(q,i):""}<em class="tx">${q.desc&&q.desc[o]?`<b class="o-t">${h(o.replace(/\s*\([^)]*\)\s*$/,""))}</b><small class="o-x">${h(q.desc[o])}</small>`:q.ex?xs(o):h(o)}</em></span>`:`<span>${h(o)}</span>`}</label>`).join("")}</div>`;
+  const oth=ty=="radio"?v==="Autre":vv.includes("Autre");
   if(q.other&&oth)b+=`<p style="margin:10px 0 0"><input class="in" data-k="${q.k}_autre" placeholder="Précisez" aria-label="Précisez" value="${h(A[q.k+"_autre"]||"")}"></p>`;
  }
+ if(q.type=="cibles"){const c=Array.isArray(v)?v:[],mx=mixed();
+  b=`<div class="trio" role="group" aria-labelledby="lab-${q.k}">${CIB.map(o=>{const on=c.includes(o[0]);return`<div class="col"><label class="ch"><input type="checkbox" name="${q.k}" data-k="${q.k}" value="${o[0]}" ${on?"checked":""}><span>${xs(o[1])}</span></label>${mx&&on?`<div class="sub-opts" role="radiogroup" aria-label="Fléchage ou incitation : ${h(o[2])}">${[F,"Incitation"].map(p=>`<label class="ch"><input type="radio" name="fleche_prec_${o[0]}" data-k="fleche_prec_${o[0]}" value="${p}" ${A["fleche_prec_"+o[0]]===p?"checked":""}><span>${p}</span></label>`).join("")}</div>`:""}</div>`}).join("")}</div>`}
  if(q.type=="scale")b=bigscale(q);
  if(q.type=="file")b=`<input type="file" accept="application/pdf" multiple data-file="${q.k}"><ul class="hint">${(FILES[q.k]||[]).map(f=>`<li>${h(f.name)}</li>`).join("")}</ul>`;
+ if(q.type=="select")b=`<select class="in" id="${q.k}" data-k="${q.k}"><option value="">Choisir</option>${q.opts.map(o=>`<option ${v===o?"selected":""}>${h(o)}</option>`).join("")}</select>`;
  if(q.type=="grid")b=q.rows.map(r=>`<div class="row"><div id="lab-${r.k}">${h(r.l)}</div>${scale(r.k,null,"lab-"+r.k)}</div>`).join("");
  if(q.type=="rank"){const R=A.rank||[];b=`<div class="rks" role="group" aria-labelledby="lab-${q.k}">${q.opts.map(o=>{const i=R.indexOf(o[0]);return`<button type="button" class="rk ${i>=0?"on":""}" data-rk="${o[0]}"><b>${i>=0?i+1:""}</b><span>${h(o[1])}</span></button>`}).join("")}</div>`+(R.length?`<button type="button" class="lnk" data-reset>Tout réinitialiser</button>`:"")}
- const lab=q.type=="text"||q.type=="num"?`<label for="${q.k}">`:`<div class="t" id="lab-${q.k}">`,end=lab[1]=="l"?"</label>":"</div>";
- return(q.g?`<h3 class="g">${h(q.g)}</h3>`:"")+`<div class="q ${showErr&&bad(q)?"err":""}" id="q-${q.k}">${lab}${h(q.l)}${q.req?' <span class="req" aria-hidden="true">*</span>':""}${end}${q.hint?`<p class="hint">${h(q.hint)}</p>`:""}${b}<div class="msg" role="alert">${q.type=="rank"?"Classez les 5 objectifs.":"Réponse obligatoire."}</div></div>`;
+ if(q.k=="tranches"&&v==="Oui")b+=trsHTML();
+ const lab=q.type=="text"||q.type=="num"||q.type=="select"?`<label for="${q.k}">`:`<div class="t" id="lab-${q.k}">`,end=lab[1]=="l"?"</label>":"</div>";
+ return(q.g?`<h3 class="g">${h(q.g)}</h3>`:"")+`<div class="q ${showErr&&bad(q)?"err":""}" id="q-${q.k}">${lab}${h(q.l)}${q.req?' <span class="req" aria-hidden="true">*</span>':""}${end}${hint?`<p class="hint">${h(hint)}</p>`:""}${b}<div class="msg" role="alert">${q.type=="rank"?"Classez les 6 objectifs.":q.type=="cibles"&&mixed()?"Choisissez au moins une réponse et précisez fléchage ou incitation pour chacune.":"Réponse obligatoire."}</div></div>`;
 }
 function missing(){return S[step].q.filter(q=>!(q.show&&!q.show())&&bad(q))}
 function render(){
@@ -207,12 +289,15 @@ function toTop(){window.scrollTo({top:0,behavior:"smooth"})}
 function flat(){
  const o={horodatage:new Date().toISOString()};
  S.forEach(s=>s.q.forEach(q=>{
-  if(q.show&&!q.show()){o[q.k]="";if(q.other)o[q.k+"_autre"]="";return}
+  if(q.show&&!q.show()){o[q.k]="";if(q.other)o[q.k+"_autre"]="";if(q.type=="cibles")CIB.forEach(c=>o["fleche_prec_"+c[0]]="");return}
   if(q.type=="rank"){q.opts.forEach(p=>{const i=(A.rank||[]).indexOf(p[0]);o["objectif_"+p[0]]=i>=0?i+1:""})}
   else if(q.type=="dur"){o[q.k+"_nb"]=A[q.k+"_nb"]??"";o[q.k+"_unite"]=A[q.k+"_unite"]||""}
   else if(q.type=="grid")q.rows.forEach(r=>o[r.k]=A[r.k]??"");
+  else if(q.type=="cibles"){const c=A[q.k]||[];o[q.k]=CIB.filter(x=>c.includes(x[0])).map(x=>x[2]).join(" | ");CIB.forEach(x=>o["fleche_prec_"+x[0]]=c.includes(x[0])?(mixed()?(A["fleche_prec_"+x[0]]||""):(ftype().includes(F)?"Fléchage":"Incitation")):"")}
   else{const v=A[q.k];o[q.k]=Array.isArray(v)?v.join(" | "):(v??"");if(q.other)o[q.k+"_autre"]=A[q.k+"_autre"]||""}
- }));return o}
+ }));
+ [1,2].forEach(i=>["de","a","mt"].forEach(f=>{const k="tr"+i+"_"+f;o[k]=A.tranches==="Oui"?(A[k]??""):""}));
+ return o}
 function csv(){const o=flat(),e=v=>'"'+String(v).replace(/"/g,'""')+'"';return"\ufeff"+Object.keys(o).map(e).join(",")+"\n"+Object.values(o).map(e).join(",")}
 async function send(){
  const btn=document.querySelector("[data-next]");btn.disabled=true;btn.textContent="Envoi en cours…";
@@ -224,13 +309,15 @@ const root=document.body;
 function redraw(){const f=document.activeElement,key=f&&f.dataset&&f.dataset.k,n=f&&f.dataset&&f.dataset.n,val=f&&f.value;const y=scrollY;render();scrollTo(0,y);
  if(key){const t=document.querySelector(`[data-k="${key}"]${n?`[data-n="${n}"]`:val!==undefined&&val!==""?`[value="${CSS.escape(val)}"]`:""}`)||document.getElementById(key);t&&t.focus()}}
 root.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;
- if(t.type=="checkbox"){const a=A[k]||[];A[k]=t.checked?[...a,t.value]:a.filter(x=>x!==t.value);redraw()}
+ if(t.type=="checkbox"){const a=A[k]||[];A[k]=k=="fleche_type"&&t.checked?(t.value==="Non"?["Non"]:[...a.filter(x=>x!=="Non"),t.value]):t.checked?[...a,t.value]:a.filter(x=>x!==t.value);redraw()}
  else if(t.type=="radio"){A[k]=t.dataset.n?Number(t.dataset.n):t.value;if(!t.dataset.n)redraw()}
  else A[k]=t.value;
  save();prog()});
 root.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches("input.in")){e.preventDefault();const b=document.querySelector("[data-next]");b&&b.click()}});
+root.addEventListener("toggle",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ref)REFOPEN[t.dataset.ref]=t.open},true);
 root.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
- if(t.dataset.rk){const R=A.rank||[],k=t.dataset.rk;A.rank=R.includes(k)?R.filter(x=>x!==k):[...R,k];save();redraw()}
+ if(t.dataset.tr!==undefined){trOn=!trOn;try{localStorage.setItem("gep_tr",trOn?"1":"0")}catch(e){}redraw();const tb=document.getElementById("tr-btn");tb&&tb.focus()}
+ else if(t.dataset.rk){const R=A.rank||[],k=t.dataset.rk;A.rank=R.includes(k)?R.filter(x=>x!==k):[...R,k];save();redraw()}
  else if("reset" in t.dataset){A.rank=[];save();redraw()}
  else if(t.dataset.jump){const el=document.getElementById("q-"+t.dataset.jump);el&&el.scrollIntoView({block:"center",behavior:"smooth"})}
  else if(t.dataset.go!==undefined){step=+t.dataset.go;showErr=false;save();render();toTop()}
